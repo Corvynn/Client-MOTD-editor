@@ -84,7 +84,7 @@ public class EditLookScreen extends Screen {
 	}
 
 	private void reset() {
-		this.enabled = false;
+		this.enabled = true;
 		this.line1 = "";
 		this.line2 = "";
 		this.icon = null;

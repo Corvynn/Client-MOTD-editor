@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "motdlook",
+  "version": "${version}",
+  "name": "MOTD Look",
+  "description": "Change how servers look in your own multiplayer list.",
+  "environment": "client",
+  "mixins": ["motdlook.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
