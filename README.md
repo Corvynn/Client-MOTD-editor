@@ -1,25 +1,45 @@
-# MOTD Look (Fabric, Minecraft 1.21.11, client only)
+# MOTD Look
 
-Changes how servers look in your own multiplayer list. Nothing is sent to servers
-and servers.dat is never given your custom values.
+A client-side Fabric mod for *Minecraft 1.21.11 that changes how servers look in your multiplayer list. Only you see the changes.
 
-## Build (Windows)
-1. Install JDK 21 (Temurin 21 from adoptium.net).
-2. Open PowerShell in this folder and run: .\gradlew.bat build
-3. The mod is build\libs\motdlook-1.0.0.jar
+## Features
 
-The first build downloads Minecraft and can take several minutes.
-
-No JDK: push this folder to a GitHub repo and download the jar from the
-Actions tab (workflow "build", artifact "motdlook").
+- **Edit Look** button on the multiplayer screen for the selected server
+- Per-server on/off toggle
+- Custom two-line MOTD with `&` color and formatting codes
+- Custom icon from any PNG or JPG, center-cropped and resized to 64x64
+- Live preview, plus Save, Cancel and Reset to Original
+- Set only an icon or only a MOTD and the other stays real
+- Pings, player count and latency work as normal
+- Custom values are never written to `servers.dat`
 
 ## Install
-1. Install Fabric Loader for 1.21.11 (fabricmc.net/use).
-2. Put the jar in %APPDATA%\.minecraft\mods
-Fabric API is not needed.
 
-## Use
-Multiplayer, select a server, "Edit Look" (top right).
-Settings are stored in config\motdlook.json. Addresses ignore letter case and
-a default :25565. Images are center-cropped to a square, then resized to 64x64.
-Reset to Original clears the form; Save makes it permanent.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 1.21.11.
+2. Put the mod `.jar` in `%APPDATA%\.minecraft\mods`.
+
+Fabric API is not required.
+
+## Usage
+
+1. Open **Multiplayer** and select a server.
+2. Click **Edit Look** in the top right.
+3. Set your MOTD and/or icon, then press **Save**.
+
+| Code | Effect |
+| --- | --- |
+| `&0`–`&9`, `&a`–`&f` | Color |
+| `&l` | Bold |
+| `&o` | Italic |
+| `&n` | Underline |
+| `&m` | Strikethrough |
+| `&k` | Obfuscated |
+| `&r` | Reset |
+
+Example: `&a&lMy Server &r&7- home sweet home`
+
+**Reset to Original** clears the form. Press **Save** to make it permanent.
+
+## Configuration
+
+Settings are saved in `config/motdlook.json`. Servers are matched by address, ignoring letter case and the default port `:25565`.
